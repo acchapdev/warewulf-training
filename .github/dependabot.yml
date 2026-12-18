@@ -1,0 +1,15 @@
+# Keeps GitHub Actions (and the uv lockfile) current, so runtime
+# deprecations like Node 20 -> 24 arrive as a PR instead of a warning.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
