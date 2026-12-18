@@ -27,6 +27,16 @@
     t.innerHTML = html.trim();
     return t.content.firstElementChild;
   }
+  // Short error text: status code, plus FastAPI's "detail" when the body is JSON.
+  // Never the raw body (on a static host it is a whole HTML 404 page).
+  function httpError(r, text) {
+    var msg = String(r.status) + (r.statusText ? " " + r.statusText : "");
+    try {
+      var j = JSON.parse(text);
+      if (j && j.detail) msg += ": " + (typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail));
+    } catch (e) { /* not JSON */ }
+    return msg;
+  }
   function api(method, path, body) {
     var opts = { method: method, headers: {} };
     if (body !== undefined) {
@@ -34,7 +44,7 @@
       opts.body = typeof body === "string" ? body : JSON.stringify(body);
     }
     return fetch(API + path, opts).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + " " + t); });
+      if (!r.ok) return r.text().then(function (t) { throw new Error(httpError(r, t)); });
       return r.status === 204 ? null : r.json();
     });
   }
@@ -110,7 +120,17 @@
       node.querySelector(".ww-new-learner").addEventListener("click", promptLearner);
     }).catch(apiDown.bind(null, node));
   }
+  var IMAGE = "ghcr.io/acchapdev/warewulf-training:main";
   function apiDown(node, err) {
+    if (/\.github\.io$/.test(location.hostname)) {
+      // Static copy on GitHub Pages: there is no backend, so say so plainly.
+      node.innerHTML = '<div class="admonition info"><p class="admonition-title">Progress tracking is off on this copy</p>' +
+        "<p>This is the read-only GitHub Pages version of the tutorial. All the content works, but progress " +
+        "tracking, the dashboard and break/fix logging need the backend, which runs in the Docker image:</p>" +
+        "<pre><code>docker run -d -p 8080:8080 -v ww-data:/data " + IMAGE + "</code></pre>" +
+        "<p>Then open <code>http://localhost:8080</code>.</p></div>";
+      return;
+    }
     node.innerHTML = '<div class="admonition warning"><p class="admonition-title">Progress API unavailable</p>' +
       "<p>The tutorial content works, but progress can't be saved. Is the container running? (" + esc(err && err.message) + ")</p></div>";
   }
