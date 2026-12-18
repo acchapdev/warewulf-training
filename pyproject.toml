@@ -1,0 +1,21 @@
+[project]
+name = "ww-tutorial"
+version = "0.1.0"
+description = "Warewulf 4.6 incoming-admin tutorial: Zensical site + progress-tracking API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+docs = ["zensical==0.1.7"]
+dev = ["pytest>=8", "httpx2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,14 @@
+# Authoring mode: live-reloading content preview + the progress API.
+#   docker compose -f compose.dev.yaml up --build
+#   Preview with live reload: http://localhost:8000  (content only, no progress tracking)
+#   Full site with tracking:  http://localhost:8080  (rebuilt on container restart)
+services:
+  preview:
+    build:
+      context: .
+      target: site
+    command: ["uv", "run", "--no-sync", "zensical", "serve", "--dev-addr", "0.0.0.0:8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./docs:/src/docs
+      - ./zensical.toml:/src/zensical.toml

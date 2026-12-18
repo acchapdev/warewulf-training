@@ -1,0 +1,105 @@
+/* Warewulf tutorial: progress tracking styles (works in light and dark schemes) */
+
+.ww-muted { color: var(--md-default-fg-color--light); font-size: .85em; }
+.ww-ok { color: #2e7d32; }
+[data-md-color-scheme="slate"] .ww-ok { color: #81c784; }
+.ww-warn { color: #e65100; }
+[data-md-color-scheme="slate"] .ww-warn { color: #ffb74d; }
+
+.ww-meta { color: var(--md-default-fg-color--light); margin-top: -.6rem; }
+
+/* learner badge in the header */
+.ww-badge {
+  margin-left: .6rem;
+  padding: .2rem .6rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  font: inherit;
+  font-size: .7rem;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ww-badge:hover { background: var(--md-default-fg-color--lightest); }
+body > .ww-badge { position: fixed; top: .6rem; right: .6rem; z-index: 10; color: inherit; }
+
+/* cards, bars, tables */
+.ww-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .3rem;
+  padding: .8rem 1rem;
+  margin: 1rem 0;
+  background: var(--md-default-bg-color);
+}
+.ww-bar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 8rem;
+  height: .5rem;
+  border-radius: .25rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+.ww-bar > span { display: block; height: 100%; background: var(--md-accent-fg-color, #526cfe); }
+.md-typeset .ww-tablewrap table { font-size: .75rem; }
+.md-typeset .ww-tablewrap td { vertical-align: middle; }
+.md-typeset .ww-me td { font-weight: 600; }
+
+/* session pages */
+.md-typeset h3 .ww-step-cb {
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 .5em 0 0;
+  vertical-align: -.1em;
+  cursor: pointer;
+  accent-color: var(--md-accent-fg-color, #526cfe);
+}
+.md-typeset h3.ww-done { color: var(--md-default-fg-color--light); }
+.ww-session-head { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
+.ww-notes-label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.ww-notes {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: .75rem;
+  padding: .5rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .2rem;
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color);
+  resize: vertical;
+}
+
+/* sidebar marks */
+.ww-nav-mark { margin-left: .4em; font-size: .7em; color: var(--md-default-fg-color--light); }
+.ww-nav-mark.ww-ok { color: #2e7d32; }
+[data-md-color-scheme="slate"] .ww-nav-mark.ww-ok { color: #81c784; }
+
+/* dashboard */
+.ww-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .8rem; }
+.ww-stat { text-align: center; margin: 0; }
+.ww-stat-num { font-size: 1.6rem; font-weight: 700; }
+.ww-next { margin: 1.2rem 0; }
+
+/* forms */
+.ww-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .8rem; align-items: end; }
+.ww-form label { display: flex; flex-direction: column; font-size: .75rem; font-weight: 600; gap: .2rem; }
+.ww-form .ww-wide { grid-column: 1 / -1; }
+.ww-form input, .ww-form select, .ww-form textarea, .ww-learner-select {
+  font: inherit;
+  font-weight: 400;
+  padding: .3rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .2rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.ww-del { border: none; background: none; cursor: pointer; color: var(--md-default-fg-color--light); }
+.ww-del:hover { color: #c62828; }
+.ww-restore { cursor: pointer; }
+
+/* compact per-case grid on the scoreboard */
+.md-typeset .ww-grid-table table { min-width: 0; }
+.md-typeset .ww-grid-table th, .md-typeset .ww-grid-table td { padding: .5em .7em; text-align: center; }
+.md-typeset .ww-grid-table th:first-child, .md-typeset .ww-grid-table td:first-child { text-align: left; }

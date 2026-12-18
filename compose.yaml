@@ -1,0 +1,18 @@
+services:
+  ww-tutorial:
+    build: .
+    image: ww-tutorial:latest
+    container_name: ww-tutorial
+    ports:
+      # localhost only by default. To share on your LAN, change to "8080:8080"
+      # AND set WW_TUTORIAL_AUTH below.
+      - "127.0.0.1:${WW_PORT:-8080}:8080"
+    environment:
+      # Optional HTTP basic auth, format "user:password". Empty = no auth.
+      WW_TUTORIAL_AUTH: "${WW_TUTORIAL_AUTH:-}"
+    volumes:
+      - ww-progress:/data
+    restart: unless-stopped
+
+volumes:
+  ww-progress:

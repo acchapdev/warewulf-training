@@ -1,0 +1,124 @@
+[project]
+site_name = "Warewulf 4.6 — Incoming Admin Tutorial"
+site_description = "Hands-on Warewulf 4.6 course with progress tracking"
+site_url = "http://localhost:8080/"
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = true
+
+nav = [
+  { "Start here" = "index.md" },
+  { "Dashboard" = "dashboard.md" },
+  { "Roadmap" = "roadmap.md" },
+  { "01 · Mac lab" = [
+    { "Overview" = "modules/01-mac-lab/index.md" },
+    { "S01 · Create the VM and prove KVM" = "modules/01-mac-lab/s01.md" },
+    { "S02 · Isolated network + an empty PXE node" = "modules/01-mac-lab/s02.md" },
+  ] },
+  { "02 · Install & first boot" = [
+    { "Overview" = "modules/02-install/index.md" },
+    { "S03 · Install and configure the server" = "modules/02-install/s03.md" },
+    { "S04 · Image, node, first boot" = "modules/02-install/s04.md" },
+    { "S05 · Anatomy tour" = "modules/02-install/s05.md" },
+  ] },
+  { "03 · Nodes, profiles & images" = [
+    { "Overview" = "modules/03-nodes-images/index.md" },
+    { "S06 · Nodes & profiles" = "modules/03-nodes-images/s06.md" },
+    { "S07 · Working inside images" = "modules/03-nodes-images/s07.md" },
+    { "S08 · Kernels and a Rocky 8 image" = "modules/03-nodes-images/s08.md" },
+  ] },
+  { "04 · Overlays" = [
+    { "Overview" = "modules/04-overlays/index.md" },
+    { "S09 · Overlay tour" = "modules/04-overlays/s09.md" },
+    { "S10 · Your first template overlay" = "modules/04-overlays/s10.md" },
+    { "S11 · Slurm/munge overlay, ownership & UIDs" = "modules/04-overlays/s11.md" },
+    { "S12 · Runtime overlays & wwclient" = "modules/04-overlays/s12.md" },
+  ] },
+  { "05 · Troubleshooting boot" = [
+    { "Overview" = "modules/05-troubleshooting/index.md" },
+    { "S13 · Stages and the tool for each" = "modules/05-troubleshooting/s13.md" },
+    { "S14 · Break/fix round 1: network-layer faults" = "modules/05-troubleshooting/s14.md" },
+    { "S15 · Break/fix round 2: Warewulf-layer faults" = "modules/05-troubleshooting/s15.md" },
+    { "S16 · Node-side debugging" = "modules/05-troubleshooting/s16.md" },
+  ] },
+  { "06 · Physical x86_64 lab" = [
+    { "Overview" = "modules/06-pc-lab/index.md" },
+    { "S17 · Server OS & networking" = "modules/06-pc-lab/s17.md" },
+    { "S18 · Speed-run install" = "modules/06-pc-lab/s18.md" },
+    { "S19 · First real PXE boot with discovery" = "modules/06-pc-lab/s19.md" },
+    { "S20 · Real-hardware gotchas + rebuild drill" = "modules/06-pc-lab/s20.md" },
+  ] },
+  { "07 · Day-2 ops & taking over Sol" = [
+    { "Overview" = "modules/07-day2-sol/index.md" },
+    { "S21 · Day-2 runbook drills" = "modules/07-day2-sol/s21.md" },
+    { "S22 · Backup, restore, upgrade" = "modules/07-day2-sol/s22.md" },
+    { "S23 · Sol reconnaissance (READ-ONLY)" = "modules/07-day2-sol/s23.md" },
+    { "S24 · Capstone: reproducible lab" = "modules/07-day2-sol/s24.md" },
+  ] },  { "Scoreboard" = "scoreboard.md" },
+  { "Reference" = [
+    { "Cheat sheet" = "reference/cheatsheet.md" },
+    { "Questions for the current admin" = "reference/questions.md" },
+  ] },
+]
+
+extra_css = ["assets/progress.css"]
+extra_javascript = ["assets/progress.js"]
+
+[project.theme]
+language = "en"
+font = false   # no Google Fonts: works offline / on isolated networks
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
