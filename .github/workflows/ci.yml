@@ -54,3 +54,38 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Static copy of the tutorial on GitHub Pages. Progress tracking needs the
+  # FastAPI backend (/api), so it only works in the Docker image.
+  pages:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen --only-group docs --no-install-project
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Build site for Pages
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          sed -i "s|^site_url = .*|site_url = \"${PAGES_URL}/\"|" zensical.toml
+          uv run --no-sync zensical build
+          uv run --no-sync python scripts/build_manifest.py docs site/manifest.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
