@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-docs = ["zensical==0.1.7"]
+docs = ["zensical==0.1.8"]
 dev = ["pytest>=8", "httpx2"]
 
 [tool.uv]
